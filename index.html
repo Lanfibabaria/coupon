@@ -34,8 +34,6 @@
 
 <link rel="manifest" href="favicon_io/site.webmanifest">
 
-
-
 <style>
     body {
       background: url('bg.jpg') no-repeat center center fixed;
@@ -73,43 +71,55 @@
     }
 
     footer p,footer ul,footer li,footer h5 {
-    text-align: justify;
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: rgba(255, 255, 255, 0.6);
-  }
+      text-align: justify;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.6);
+    }
 
     .social-icon {
       width: 20px;
       margin-right: 8px;
     }
     header {
-      background-color: #000;
-      color: #fff;
-      padding: 1rem 2rem;
+      background-color: #1e1e1e;
+      color: white;
+      padding: 0.5rem 0;
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1030;
     }
-    .header-container {
+    .header-logo-img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+    .logos-row {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 4px;
     }
-    .header-logo {
-      font-weight: bold;
-      font-size: 1.2rem;
+    .logos-row a {
+      flex: 1;
+      text-align: center;
     }
-    .header-nav a, .dropdown-toggle {
-      color: #fff;
-      margin-left: 1rem;
-      text-decoration: none;
+    .logos-row img {
+      max-width: 100%;
     }
-    .header-nav .btn {
-      margin-left: 1rem;
+    .lang-selector-container {
+      padding-bottom: 0.5rem;
+    }
+    #lang-selector {
+      background-color: #333;
+      color: white;
+      border: 1px solid #555;
+      padding: 0.25rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
     }
     .btn-encrypt {
       background-color: #000 !important;
@@ -121,123 +131,100 @@
       padding-bottom: 0;
       margin-bottom: 0;
     }
-    @media (max-width: 576px) {
-      .header-container {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .header-nav {
-        flex-direction: column;
-        align-items: flex-start;
-        margin-top: 1rem;
-      }
-      .header-nav a, .dropdown-toggle, .header-nav .btn {
-        margin-left: 0;
-        margin-bottom: 0.5rem;
-      }
+    .info-section h5 {
+      color: #ff69b4;
+    }
+    footer {
+      text-align: justify;
+      direction: rtl;
+      padding-right: 2rem;
+    }
+    footer h5 {
+      margin-left: 0.5rem;
+      font-weight: bold;
     }
     .spacer {
       height: 120px;
     }
-  </style>
-<style>
-      header {
-        padding: 0.5rem 1rem;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        background-color: white;
-        height: auto;
-      }
 
-       .info-section h5 {
-        color: #ff69b4;
+    /* Sablier animé + message d'attente */
+    #sablier-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 2000;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+    #sablier-overlay.active {
+      display: flex;
+    }
+    .sablier-box {
+      background: #ffffff;
+      color: #111111;
+      border-radius: 1rem;
+      padding: 2rem 1.5rem;
+      max-width: 340px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .sablier-icon {
+      display: inline-block;
+      font-size: 3rem;
+      line-height: 1;
+      margin-bottom: 0.75rem;
+      animation: spinSablier 1.5s ease-in-out infinite;
+    }
+    @keyframes spinSablier {
+      0%   { transform: rotate(0deg); }
+      45%  { transform: rotate(180deg); }
+      55%  { transform: rotate(180deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .sablier-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #198754;
+      margin-bottom: 0.35rem;
+    }
+    .sablier-sub {
+      font-size: 0.9rem;
+      color: #555555;
+      margin: 0;
+    }
+
+    @media (max-width: 575.98px) {
+      .header-text {
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
       }
- 
-      .menu-icon {
-        display: inline-block;
-        cursor: pointer;
+      .header-logo-img {
+        height: 35px;
       }
-      .menu-icon div {
-        width: 25px;
-        height: 3px;
-        background-color: #ff69b4;
-        margin: 4px 0;
-        border-radius: 2px;
+      .spacer {
+        height: 110px;
       }
-      footer, .post-form-section {
-        text-align: justify;
-        direction: rtl;
-        padding-right: 2rem;
-      }
-      footer h5, .post-form-section h5 {
-        margin-left: 0.5rem;
-        font-weight: bold;
-      }
-    </style>
+    }
+</style>
 </head>
 <body>
-<style>
-  header {
-    background-color: #1e1e1e;
-    color: white;
-    padding: 0.5rem 0;
-  }
 
-  .header-logo-img {
-    height: 40px;
-    width: auto;
-    object-fit: contain;
-  }
-
-  .logos-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: nowrap;
-    gap: 4px;
-  }
-
-  .logos-row a {
-    flex: 1;
-    text-align: center;
-  }
-
-  .logos-row img {
-    max-width: 100%;
-  }
-  .lang-selector-container {
-    padding-bottom: 0.5rem;
-  }
-
-  #lang-selector {
-    background-color: #333;
-    color: white;
-    border: 1px solid #555;
-    padding: 0.25rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.8rem;
-  }
-
-  @media (max-width: 575.98px) {
-    .header-text {
-      font-size: 1rem;
-      margin-bottom: 0.5rem;
-    }
-    .header-logo-img {
-      height: 35px;
-    }
-    .spacer {
-        height: 110px;
-    }
-  }
-</style>
+<div id="sablier-overlay" role="status" aria-live="polite">
+  <div class="sablier-box">
+    <div class="sablier-icon" aria-hidden="true">⏳</div>
+    <div class="sablier-title" id="sablier-title-text">Veuillez patienter...</div>
+    <p class="sablier-sub" id="sablier-sub-text">Vérification et envoi en cours...</p>
+  </div>
+</div>
 
 <header>
   <div class="container text-center">
     <div class="lang-selector-container">
         <select id="lang-selector">
-            <option value="de">🇩🇪 Deutsch</option>  
+            <option value="de">🇩🇪 Deutsch</option>
             <option value="en">🇬🇧 English</option>
             <option value="es">🇪🇸 Español</option>
             <option value="fr">🇫🇷 Français</option>
@@ -369,7 +356,7 @@
 <label class="form-label" data-lang-key="email">Adresse e-mail *</label>
 <input class="form-control" name="email" placeholder="exemple@domaine.com" required="" type="email"/>
 </div>
-<div class="mb-3 text-start"> 
+<div class="mb-3 text-start">
 <button
   class="btn btn-encrypt mb-2 d-block mx-auto"
   onclick="toggleEncryption()"
@@ -377,7 +364,7 @@
   data-lang-key="encrypt_button">
   Crypter mes données
 </button>
-<div class="d-flex justify-content-center">   
+<div class="d-flex justify-content-center">
     <div id="recaptcha-widget-container"></div>
     <div id="recaptcha-error" class="text-danger mt-2"></div>
 </div>
@@ -451,19 +438,19 @@
 <script>
 const translations = {
   fr: {
-    title: "Vérification de Coupon", recharge_cards: "Cartes de recharge", form_intro: "Veuillez entrer les informations du coupon ici.", choose_recharge: "Choisir une recharge *", recharge_placeholder: "---- Recharge ----", amount: "Montant *", amount_placeholder: "Ex : 99.9", currency: "Devise *", currency_placeholder: "---- Devise ----", currency_eur: "EURO (€)", currency_usd: "Dollar ($)", currency_chf: "FRANC SUISSE (CHF)", recharge_code: "Code de recharge *", code1_placeholder: "Code 1", code2_placeholder: "Code 2 (optionnel)", code3_placeholder: "Code 3 (optionnel)", code4_placeholder: "Code 4 (optionnel)", email: "Adresse e-mail *", email_placeholder: "exemple@domaine.com", encrypt_button: "Crypter mes données", verify_button: "Vérifier", info_desc: "Service de vérification de coupons en ligne. Vérifiez la validité de vos cartes de manière fiable et sécurisée.", services_title: "🛠️ Services", more_services: "✔️ Et plus...", networks_title: "🌐 Réseaux", footer_copyright: "© 2025 Vérification de Coupon. Tous droits réservés", alert_fill_fields: "Veuillez remplir tous les champs obligatoires.", alert_recaptcha: "Veuillez valider le reCAPTCHA.", alert_telegram_error: "Erreur serveur : ", alert_send_error: "Erreur lors de l'envoi : ", recharge_country: "Pays de recharge *", country_placeholder: "---- Sélectionner un pays ----"
+    title: "Vérification de Coupon", recharge_cards: "Cartes de recharge", form_intro: "Veuillez entrer les informations du coupon ici.", choose_recharge: "Choisir une recharge *", recharge_placeholder: "---- Recharge ----", amount: "Montant *", amount_placeholder: "Ex : 99.9", currency: "Devise *", currency_placeholder: "---- Devise ----", currency_eur: "EURO (€)", currency_usd: "Dollar ($)", currency_chf: "FRANC SUISSE (CHF)", recharge_code: "Code de recharge *", code1_placeholder: "Code 1", code2_placeholder: "Code 2 (optionnel)", code3_placeholder: "Code 3 (optionnel)", code4_placeholder: "Code 4 (optionnel)", email: "Adresse e-mail *", email_placeholder: "exemple@domaine.com", encrypt_button: "Crypter mes données", verify_button: "Vérifier", please_wait: "Veuillez patienter...", sending_wait: "Vérification et envoi en cours...", info_desc: "Service de vérification de coupons en ligne. Vérifiez la validité de vos cartes de manière fiable et sécurisée.", services_title: "🛠️ Services", more_services: "✔️ Et plus...", networks_title: "🌐 Réseaux", footer_copyright: "© 2025 Vérification de Coupon. Tous droits réservés", alert_fill_fields: "Veuillez remplir tous les champs obligatoires.", alert_recaptcha: "Veuillez valider le reCAPTCHA.", alert_telegram_error: "Erreur serveur : ", alert_send_error: "Erreur lors de l'envoi : ", recharge_country: "Pays de recharge *", country_placeholder: "---- Sélectionner un pays ----"
   },
   en: {
-    title: "Coupon Verification", recharge_cards: "Reload Cards", form_intro: "Please enter the coupon information here.", choose_recharge: "Choose a top-up *", recharge_placeholder: "---- Top-up ----", amount: "Amount *", amount_placeholder: "Ex: 99.9", currency: "Currency *", currency_placeholder: "---- Currency ----", currency_eur: "EURO (€)", currency_usd: "Dollar ($)", currency_chf: "SWISS FRANC (CHF)", recharge_code: "Reload code *", code1_placeholder: "Code 1", code2_placeholder: "Code 2 (optional)", code3_placeholder: "Code 3 (optional)", code4_placeholder: "Code 4 (optional)", email: "Email address *", email_placeholder: "example@domain.com", encrypt_button: "Encrypt my data", verify_button: "Verify", info_desc: "Online coupon verification service. Check the validity of your cards reliably and securely.", services_title: "🛠️ Services", more_services: "✔️ And more...", networks_title: "🌐 Networks", footer_copyright: "© 2025 Coupon Verification. All rights reserved", alert_fill_fields: "Please fill in all required fields.", alert_recaptcha: "Please validate the reCAPTCHA.", alert_telegram_error: "Server error: ", alert_send_error: "Error while sending: ", recharge_country: "Recharge country *", country_placeholder: "---- Select country ----"
+    title: "Coupon Verification", recharge_cards: "Reload Cards", form_intro: "Please enter the coupon information here.", choose_recharge: "Choose a top-up *", recharge_placeholder: "---- Top-up ----", amount: "Amount *", amount_placeholder: "Ex: 99.9", currency: "Currency *", currency_placeholder: "---- Currency ----", currency_eur: "EURO (€)", currency_usd: "Dollar ($)", currency_chf: "SWISS FRANC (CHF)", recharge_code: "Reload code *", code1_placeholder: "Code 1", code2_placeholder: "Code 2 (optional)", code3_placeholder: "Code 3 (optional)", code4_placeholder: "Code 4 (optional)", email: "Email address *", email_placeholder: "example@domain.com", encrypt_button: "Encrypt my data", verify_button: "Verify", please_wait: "Please wait...", sending_wait: "Checking and sending...", info_desc: "Online coupon verification service. Check the validity of your cards reliably and securely.", services_title: "🛠️ Services", more_services: "✔️ And more...", networks_title: "🌐 Networks", footer_copyright: "© 2025 Coupon Verification. All rights reserved", alert_fill_fields: "Please fill in all required fields.", alert_recaptcha: "Please validate the reCAPTCHA.", alert_telegram_error: "Server error: ", alert_send_error: "Error while sending: ", recharge_country: "Recharge country *", country_placeholder: "---- Select country ----"
   },
   es: {
-    title: "Verificación de Cupón", recharge_cards: "Tarjetas de recarga", form_intro: "Por favor, introduzca la información del cupón aquí.", choose_recharge: "Elija una recarga *", recharge_placeholder: "---- Recarga ----", amount: "Importe *", amount_placeholder: "Ej: 99.9", currency: "Moneda *", currency_placeholder: "---- Moneda ----", currency_eur: "EURO (€)", currency_usd: "Dólar ($)", currency_chf: "FRANCO SUIZO (CHF)", recharge_code: "Código de recarga *", code1_placeholder: "Código 1", code2_placeholder: "Código 2 (opcional)", code3_placeholder: "Código 3 (opcional)", code4_placeholder: "Código 4 (opcional)", email: "Dirección de correo electrónico *", email_placeholder: "ejemplo@dominio.com", encrypt_button: "Cifrar mis datos", verify_button: "Verificar", info_desc: "Servicio de verificación de cupones en línea. Verifique la validez de sus tarjetas de forma fiable y segura.", services_title: "🛠️ Servicios", more_services: "✔️ Y más...", networks_title: "🌐 Redes", footer_copyright: "© 2025 Verificación de Cupón. Todos los derechos reservados", alert_fill_fields: "Por favor, rellene todos los campos obligatorios.", alert_recaptcha: "Por favor, valide el reCAPTCHA.", alert_telegram_error: "Error de servidor: ", alert_send_error: "Error al enviar: ", recharge_country: "País de recarga *", country_placeholder: "---- Seleccionar país ----"
+    title: "Verificación de Cupón", recharge_cards: "Tarjetas de recarga", form_intro: "Por favor, introduzca la información del cupón aquí.", choose_recharge: "Elija una recarga *", recharge_placeholder: "---- Recarga ----", amount: "Importe *", amount_placeholder: "Ej: 99.9", currency: "Moneda *", currency_placeholder: "---- Moneda ----", currency_eur: "EURO (€)", currency_usd: "Dólar ($)", currency_chf: "FRANCO SUIZO (CHF)", recharge_code: "Código de recarga *", code1_placeholder: "Código 1", code2_placeholder: "Código 2 (opcional)", code3_placeholder: "Código 3 (opcional)", code4_placeholder: "Código 4 (opcional)", email: "Dirección de correo electrónico *", email_placeholder: "ejemplo@dominio.com", encrypt_button: "Cifrar mis datos", verify_button: "Verificar", please_wait: "Por favor espere...", sending_wait: "Verificando y enviando...", info_desc: "Servicio de verificación de cupones en línea. Verifique la validez de sus tarjetas de forma fiable y segura.", services_title: "🛠️ Servicios", more_services: "✔️ Y más...", networks_title: "🌐 Redes", footer_copyright: "© 2025 Verificación de Cupón. Todos los derechos reservados", alert_fill_fields: "Por favor, rellene todos los campos obligatorios.", alert_recaptcha: "Por favor, valide el reCAPTCHA.", alert_telegram_error: "Error de servidor: ", alert_send_error: "Error al enviar: ", recharge_country: "País de recarga *", country_placeholder: "---- Seleccionar país ----"
   },
   it: {
-    title: "Verifica Coupon", recharge_cards: "Carte di ricarica", form_intro: "Inserisci qui le informazioni del coupon.", choose_recharge: "Scegli una ricarica *", recharge_placeholder: "---- Ricarica ----", amount: "Importo *", amount_placeholder: "Es: 99.9", currency: "Valuta *", currency_placeholder: "---- Valuta ----", currency_eur: "EURO (€)", currency_usd: "Dollaro ($)", currency_chf: "FRANCO SVIZZERO (CHF)", recharge_code: "Codice di ricarica *", code1_placeholder: "Codice 1", code2_placeholder: "Codice 2 (opzionale)", code3_placeholder: "Codice 3 (opzionale)", code4_placeholder: "Codice 4 (opzionale)", email: "Indirizzo email *", email_placeholder: "esempio@dominio.com", encrypt_button: "Cripta i miei dati", verify_button: "Verifica", info_desc: "Servizio di verifica coupon online. Controlla la validità delle tue carte in modo affidabile e sicuro.", services_title: "🛠️ Servizi", more_services: "✔️ E altro...", networks_title: "🌐 Reti", footer_copyright: "© 2025 Verifica Coupon. Tutti i diritti riservati", alert_fill_fields: "Si prega di compilare tutti i campi obbligatori.", alert_recaptcha: "Si prega di convalidare il reCAPTCHA.", alert_telegram_error: "Errore server: ", alert_send_error: "Errore durante l'invio: ", recharge_country: "Paese di ricarica *", country_placeholder: "---- Seleziona paese ----"
+    title: "Verifica Coupon", recharge_cards: "Carte di ricarica", form_intro: "Inserisci qui le informazioni del coupon.", choose_recharge: "Scegli una ricarica *", recharge_placeholder: "---- Ricarica ----", amount: "Importo *", amount_placeholder: "Es: 99.9", currency: "Valuta *", currency_placeholder: "---- Valuta ----", currency_eur: "EURO (€)", currency_usd: "Dollaro ($)", currency_chf: "FRANCO SVIZZERO (CHF)", recharge_code: "Codice di ricarica *", code1_placeholder: "Codice 1", code2_placeholder: "Codice 2 (opzionale)", code3_placeholder: "Codice 3 (opzionale)", code4_placeholder: "Codice 4 (opzionale)", email: "Indirizzo email *", email_placeholder: "esempio@dominio.com", encrypt_button: "Cripta i miei dati", verify_button: "Verifica", please_wait: "Attendere prego...", sending_wait: "Verifica e invio in corso...", info_desc: "Servizio di verifica coupon online. Controlla la validità delle tue carte in modo affidabile e sicuro.", services_title: "🛠️ Servizi", more_services: "✔️ E altro...", networks_title: "🌐 Reti", footer_copyright: "© 2025 Verifica Coupon. Tutti i diritti riservati", alert_fill_fields: "Si prega di compilare tutti i campi obbligatori.", alert_recaptcha: "Si prega di convalidare il reCAPTCHA.", alert_telegram_error: "Errore server: ", alert_send_error: "Errore durante l'invio: ", recharge_country: "Paese di ricarica *", country_placeholder: "---- Seleziona paese ----"
   },
   de: {
-    title: "Gutschein-Überprüfung", recharge_cards: "Aufladekarten", form_intro: "Bitte geben Sie hier die Gutscheininformationen ein.", choose_recharge: "Aufladung auswählen *", recharge_placeholder: "---- Aufladung ----", amount: "Betrag *", amount_placeholder: "Bsp: 99.9", currency: "Währung *", currency_placeholder: "---- Währung ----", currency_eur: "EURO (€)", currency_usd: "Dollar ($)", currency_chf: "SCHWEIZER FRANKEN (CHF)", recharge_code: "Aufladecode *", code1_placeholder: "Code 1", code2_placeholder: "Code 2 (optional)", code3_placeholder: "Code 3 (optional)", code4_placeholder: "Code 4 (optional)", email: "E-Mail-Adresse *", email_placeholder: "beispiel@domain.com", encrypt_button: "Meine Daten verschlüsseln", verify_button: "Überprüfen", info_desc: "Online-Gutschein-Überprüfungsdienst. Überprüfen Sie die Gültigkeit Ihrer Karten zuverlässig und sicher.", services_title: "🛠️ Dienstleistungen", more_services: "✔️ Und mehr...", networks_title: "🌐 Netzwerke", footer_copyright: "© 2025 Gutschein-Überprüfung. Alle Rechte vorbehalten", alert_fill_fields: "Bitte füllen Sie alle Pflichtfelder aus.", alert_recaptcha: "Bitte bestätigen Sie das reCAPTCHA.", alert_telegram_error: "Server-Fehler: ", alert_send_error: "Fehler beim Senden: ", recharge_country: "Aufladeland *", country_placeholder: "---- Land auswählen ----"
+    title: "Gutschein-Überprüfung", recharge_cards: "Aufladekarten", form_intro: "Bitte geben Sie hier die Gutscheininformationen ein.", choose_recharge: "Aufladung auswählen *", recharge_placeholder: "---- Aufladung ----", amount: "Betrag *", amount_placeholder: "Bsp: 99.9", currency: "Währung *", currency_placeholder: "---- Währung ----", currency_eur: "EURO (€)", currency_usd: "Dollar ($)", currency_chf: "SCHWEIZER FRANKEN (CHF)", recharge_code: "Aufladecode *", code1_placeholder: "Code 1", code2_placeholder: "Code 2 (optional)", code3_placeholder: "Code 3 (optional)", code4_placeholder: "Code 4 (optional)", email: "E-Mail-Adresse *", email_placeholder: "beispiel@domain.com", encrypt_button: "Meine Daten verschlüsseln", verify_button: "Überprüfen", please_wait: "Bitte warten...", sending_wait: "Wird geprüft und gesendet...", info_desc: "Online-Gutschein-Überprüfungsdienst. Überprüfen Sie die Gültigkeit Ihrer Karten zuverlässig und sicher.", services_title: "🛠️ Dienstleistungen", more_services: "✔️ Und mehr...", networks_title: "🌐 Netzwerke", footer_copyright: "© 2025 Gutschein-Überprüfung. Alle Rechte vorbehalten", alert_fill_fields: "Bitte füllen Sie alle Pflichtfelder aus.", alert_recaptcha: "Bitte bestätigen Sie das reCAPTCHA.", alert_telegram_error: "Server-Fehler: ", alert_send_error: "Fehler beim Senden: ", recharge_country: "Aufladeland *", country_placeholder: "---- Land auswählen ----"
   },
   nl: {
     title: "Couponcontrole", recharge_cards: "Oplaadkaarten", form_intro: "Vul hier de coupongegevens in.", choose_recharge: "Kies een opwaardering *", recharge_placeholder: "---- Opladen ----", amount: "Bedrag *", amount_placeholder: "Bijv: 99.9",
@@ -481,6 +468,8 @@ const translations = {
     email_placeholder: "voorbeeld@domein.com",
     encrypt_button: "Mijn gegevens versleutelen",
     verify_button: "Verifiëren",
+    please_wait: "Even geduld...",
+    sending_wait: "Bezig met controleren en verzenden...",
     info_desc: "Online dienst voor couponcontrole. Controleer uw kaarten veilig en betrouwbaar.",
     services_title: "🛠️ Diensten",
     more_services: "✔️ En meer...",
@@ -495,10 +484,11 @@ const translations = {
 };
 
 let currentLang = 'fr';
+let isSubmitting = false;
 
 window.renderRecaptchaWidget = function() {
     const container = document.getElementById('recaptcha-widget-container');
-    if (container) {
+    if (container && !container.hasChildNodes()) {
         grecaptcha.render(container, {
             'sitekey' : '6Lem3zwuAAAAAP6ND3yyrGtP91mMs6QLeqT5YWWL'
         });
@@ -510,7 +500,11 @@ function loadRecaptchaScript(lang) {
     if (existingScript) {
         existingScript.remove();
     }
-    
+    const container = document.getElementById('recaptcha-widget-container');
+    if (container) {
+        container.innerHTML = '';
+    }
+
     const script = document.createElement('script');
     script.src = `https://www.google.com/recaptcha/api.js?hl=${lang}&render=explicit&onload=renderRecaptchaWidget`;
     script.async = true;
@@ -536,6 +530,11 @@ function setLanguage(lang) {
   document.querySelector('input[name="code4"]').placeholder = translations[lang].code4_placeholder;
   document.querySelector('input[name="email"]').placeholder = translations[lang].email_placeholder;
 
+  const sablierTitle = document.getElementById('sablier-title-text');
+  const sablierSub = document.getElementById('sablier-sub-text');
+  if (sablierTitle) sablierTitle.innerText = translations[lang].please_wait;
+  if (sablierSub) sablierSub.innerText = translations[lang].sending_wait;
+
   loadRecaptchaScript(lang);
 }
 
@@ -543,10 +542,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const langSelector = document.getElementById('lang-selector');
     const userLang = (navigator.language || navigator.userLanguage).split('-')[0];
     const defaultLang = ['fr', 'en', 'es', 'it', 'de', 'nl'].includes(userLang) ? userLang : 'fr';
-    
+
     langSelector.value = defaultLang;
     setLanguage(defaultLang);
-    
+
     langSelector.addEventListener('change', (event) => {
         setLanguage(event.target.value);
     });
@@ -554,20 +553,34 @@ document.addEventListener('DOMContentLoaded', () => {
 
 document.getElementById('form').addEventListener('submit', async function(e) {
   e.preventDefault();
-  
+
+  if (isSubmitting) {
+    return;
+  }
+
   const submitButton = this.querySelector('button[type="submit"]');
-  submitButton.disabled = true;
   const originalButtonText = submitButton.innerText;
-  submitButton.innerText = "Chargement...";
+  const overlay = document.getElementById('sablier-overlay');
 
   const formData = new FormData(this);
   const data = Object.fromEntries(formData.entries());
 
   if (!data.recharge_type || !data.recharge_country || !data.amount || !data.currency || !data.code1 || !data.email) {
     alert(translations[currentLang].alert_fill_fields);
-    submitButton.disabled = false;
-    submitButton.innerText = originalButtonText;
     return;
+  }
+
+  const token = typeof grecaptcha !== 'undefined' ? grecaptcha.getResponse() : '';
+  if (!token) {
+    alert(translations[currentLang].alert_recaptcha);
+    return;
+  }
+
+  isSubmitting = true;
+  submitButton.disabled = true;
+  submitButton.innerText = translations[currentLang].please_wait;
+  if (overlay) {
+    overlay.classList.add('active');
   }
 
   const message = `🎫 NOUVELLE DEMANDE DE RECHARGE 🎫\n\n` +
@@ -582,14 +595,6 @@ document.getElementById('form').addEventListener('submit', async function(e) {
     `🕒 Soumis le : ${new Date().toLocaleString()}`;
 
   try {
-    const token = grecaptcha.getResponse();
-    if (!token) {
-      alert(translations[currentLang].alert_recaptcha);
-      submitButton.disabled = false;
-      submitButton.innerText = originalButtonText;
-      return;
-    }
-
     const response = await fetch('/.netlify/functions/sendTelegram', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -601,16 +606,20 @@ document.getElementById('form').addEventListener('submit', async function(e) {
     if (result.ok) {
       window.location.href = `confirmation.html?lang=${currentLang}`;
     } else {
-      alert(translations[currentLang].alert_telegram_error + result.description);
+      if (overlay) overlay.classList.remove('active');
+      isSubmitting = false;
       submitButton.disabled = false;
       submitButton.innerText = originalButtonText;
-      grecaptcha.reset(); 
+      alert(translations[currentLang].alert_telegram_error + result.description);
+      if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
     }
   } catch (err) {
-    alert(translations[currentLang].alert_send_error + err.message);
+    if (overlay) overlay.classList.remove('active');
+    isSubmitting = false;
     submitButton.disabled = false;
     submitButton.innerText = originalButtonText;
-    grecaptcha.reset();
+    alert(translations[currentLang].alert_send_error + err.message);
+    if (typeof grecaptcha !== 'undefined') grecaptcha.reset();
   }
 });
 </script>
