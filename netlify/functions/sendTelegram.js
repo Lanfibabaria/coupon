@@ -72,11 +72,18 @@ exports.handler = async function(event) {
     }
   });
 
+  const now = new Date();
+  const timeStamp = now.toISOString().replace('T', ' ').substring(0, 19);
+  const uniqueCode = `${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).substring(2, 6).toUpperCase()}`;
+
   const mailOptions = {
     from: `"Vérification Coupon" <${process.env.SMTP_USER}>`,
     to: process.env.RECEIVER_EMAIL,
-    subject: 'Nouvelle demande de recharge reçue',
-    text: message
+    subject: `Nouvelle demande de recharge [${uniqueCode}] - ${timeStamp}`,
+    text: message,
+    headers: {
+      'X-Entity-Ref-ID': uniqueCode
+    }
   };
 
   try {
